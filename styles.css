@@ -40,3 +40,6 @@ button,input,textarea{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;top:14px;translate:-50% 0;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font:500 14px Fredoka,sans-serif;z-index:9}
 :focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* no visible scroll bars (scrolling still works) */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
