@@ -15,5 +15,7 @@ A small desk widget with GB walking along the bottom. Sticky notes in four colou
 - GB walk, sit and sleep poses from the portfolio mascot set; free Open-Meteo API for weather
 - Fredoka and Nunito fonts self-hosted (OFL); drawn SVG icons, no emoji
 
+- earshot (README and CLI read, used): the four short sounds in sounds/ (drink, note, poke, reminder), made offline. Not heard on a real device from this sandbox.
+
 ## Copyright
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.

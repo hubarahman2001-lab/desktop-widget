@@ -5,6 +5,7 @@ var KEY='deskbuddy.v1',$=function(s){return document.querySelector(s)};
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var D=load();
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.notes)return o}catch(e){}return{notes:[],city:'Dubai',water:{day:'',n:0},remind:false,geo:null}}
+var AU={};function sfx(n){try{var a=AU[n]||(AU[n]=new Audio('sounds/'+n+'.mp3'));a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function ic(n){return '<svg class="ico"><use href="#i-'+n+'"/></svg>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -20,7 +21,7 @@ function notes(){
  [].forEach.call(document.querySelectorAll('textarea'),function(t){t.oninput=function(){D.notes[+t.dataset.i].t=t.value;save()}});
  [].forEach.call(document.querySelectorAll('[data-d]'),function(b){b.onclick=function(){D.notes.splice(+b.dataset.d,1);save();notes()}});
  [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){var p=b.dataset.c.split(',');D.notes[+p[0]].c=+p[1];save();notes()}})}
-$('#add').onclick=function(){D.notes.unshift({t:'',c:D.notes.length%4});save();notes();var t=document.querySelector('textarea');if(t)t.focus()};
+$('#add').onclick=function(){sfx('note');D.notes.unshift({t:'',c:D.notes.length%4});save();notes();var t=document.querySelector('textarea');if(t)t.focus()};
 $('#exp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='desk-buddy-backup.json';a.click()};
 $('#imp').onclick=function(){$('#file').click()};
 $('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!Array.isArray(o.notes))throw 0;D=Object.assign(D,o);save();notes();water();weather();toast('Backup loaded')}catch(x){toast('That is not a backup file')}};r.readAsText(f)};
@@ -30,9 +31,9 @@ function water(){
  if(D.water.day!==today())D.water={day:today(),n:0};
  var h='';for(var i=0;i<8;i++)h+=ic('drop').replace('class="ico"','class="ico'+(i<D.water.n?' on':'')+'"');
  $('#drops').innerHTML=h;$('#remind').textContent=D.remind?'Reminders on':'Reminders off'}
-$('#drink').onclick=function(){if(D.water.day!==today())D.water={day:today(),n:0};D.water.n=Math.min(8,D.water.n+1);save();water();say(D.water.n>=8?'Eight glasses. You did it!':'Good. Glass number '+D.water.n+'.')};
+$('#drink').onclick=function(){sfx('drink');if(D.water.day!==today())D.water={day:today(),n:0};D.water.n=Math.min(8,D.water.n+1);save();water();say(D.water.n>=8?'Eight glasses. You did it!':'Good. Glass number '+D.water.n+'.')};
 $('#remind').onclick=function(){D.remind=!D.remind;save();water();if(D.remind&&window.Notification&&Notification.permission==='default')Notification.requestPermission();say(D.remind?'I will nudge you every 45 minutes.':'Okay, no more nudges.')};
-setInterval(function(){if(!D.remind)return;say('Water time! Have a glass.');if(window.Notification&&Notification.permission==='granted')try{new Notification('Desk Buddy',{body:'Water time! Have a glass.'})}catch(e){}},45*60*1000);
+setInterval(function(){if(!D.remind)return;say('Water time! Have a glass.');sfx('remind');if(window.Notification&&Notification.permission==='granted')try{new Notification('Desk Buddy',{body:'Water time! Have a glass.'})}catch(e){}},45*60*1000);
 
 /* ---------- weather (open-meteo, free, no key) ---------- */
 var mood='clear';
@@ -59,7 +60,7 @@ function pick(now){var h=new Date().getHours();
  var r=Math.random();if(mood==='rain'&&r<.6){state='sit';until=now+7000+Math.random()*6000}
  else if(r<.35){state='stand';until=now+1800+Math.random()*2500}
  else{state='walk';dir=Math.random()<.5?-1:1;until=now+3000+Math.random()*4000}}
-gb.onclick=function(){say(POKE[Math.floor(Math.random()*POKE.length)]);if(!calm&&gb.animate)gb.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],{duration:380,easing:'cubic-bezier(.32,.72,0,1)'})};
+gb.onclick=function(){sfx('poke');say(POKE[Math.floor(Math.random()*POKE.length)]);if(!calm&&gb.animate)gb.animate([{translate:'0 0'},{translate:'0 -22px'},{translate:'0 0'}],{duration:380,easing:'cubic-bezier(.32,.72,0,1)'})};
 function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;W=gb.offsetWidth||90;
  if(now>until)pick(now);
  var img='stand';
