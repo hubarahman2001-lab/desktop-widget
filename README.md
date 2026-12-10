@@ -10,10 +10,10 @@ A small desk widget with GB walking along the bottom. Sticky notes in four colou
 - Weather needs internet; without it the card says so and everything else still works.
 
 ## Design resources used
-- AquaPal (water-reminder pet idea) as the reference for a desktop buddy that nudges you
-- GB walk, sit and sleep poses from the portfolio mascot set
-- Motion rulebook: ease-out `cubic-bezier(.32,.72,0,1)`, press scale 0.97, reduced motion respected
-- Free Open-Meteo API for weather; Fredoka and Nunito fonts self-hosted (OFL); drawn SVG icons, no emoji
+- Emil Kowalski and Charles design skills (read in full): easing, press scale, 44px targets, 12px text, 16px inputs, reduced motion
+- Idea only: AquaPal, the water-reminder desktop pet (its repo was not opened)
+- GB walk, sit and sleep poses from the portfolio mascot set; free Open-Meteo API for weather
+- Fredoka and Nunito fonts self-hosted (OFL); drawn SVG icons, no emoji
 
 ## Copyright
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
