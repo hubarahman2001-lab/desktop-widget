@@ -43,3 +43,32 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* no visible scroll bars (scrolling still works) */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+
+/* life: ambient canvas, time of day, entrance, animated weather icon, water, notes */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.desk,.floor{position:relative;z-index:1}.floor{position:fixed}
+body{transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
+body.dawn{--desk:#ffd0c2;--desk2:#f2a99a}
+body.dusk{--desk:#f7b58f;--desk2:#e08f6c}
+body.night{--desk:#26264a;--desk2:#171734;--cream:#3a3a68;--ink:#f1ecff;background-image:radial-gradient(#ffffff14 1.5px,transparent 1.6px)}
+body.night .chip.soft,body.night #city{background:#2a2a52;color:var(--ink)}
+body.night .note{color:#4a3b34}
+body.night .say::after{border-top-color:#3a3a68}
+body.night .toast{background:#fff;color:#26264a}
+@keyframes rise{from{opacity:0;translate:0 26px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+.card,.bar,.notes{animation:rise .7s var(--ease) both}
+.weather{animation-delay:.05s}.water{animation-delay:.18s}.notes{animation-delay:.3s}.bar{animation-delay:.4s}
+@keyframes spin{to{rotate:360deg}}@keyframes drift{50%{translate:6px 0}}@keyframes fall{from{translate:0 -4px;opacity:0}30%{opacity:1}to{translate:-3px 9px;opacity:0}}
+.wi.sun .ico{animation:spin 18s linear infinite}.wi.cloud .ico{animation:drift 6s ease-in-out infinite}
+.wi{position:relative;overflow:hidden}.wi.rain::after{content:"";position:absolute;left:14px;bottom:5px;width:3px;height:9px;border-radius:2px;background:#5a86a8;box-shadow:12px -3px 0 #5a86a8,24px 0 0 #5a86a8;animation:fall 1s linear infinite}
+@keyframes plop{0%{scale:1}35%{scale:1.7;translate:0 -6px}70%{scale:.85}100%{scale:1}}
+.drops .ico.pop{animation:plop .55s var(--ease)}
+@keyframes land{0%{opacity:0;translate:0 -60px;rotate:-8deg;scale:.9}60%{translate:0 6px;rotate:2deg}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+.note.new{animation:land .6s var(--ease)}
+@media(hover:hover) and (pointer:fine){.note{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}.note:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 14px 20px #8a502038}}
+#gb{transform-origin:50% 100%}
+.shadow{position:absolute;bottom:2px;height:10px;width:70px;border-radius:50%;background:#0000002a;filter:blur(2px);pointer-events:none}
+body.night .say{background:#3a3a68;color:#fff}
+body.night .say::after{border-top-color:#3a3a68}
+body.night .floor{background:linear-gradient(transparent,#171734cc 70%)}
+body.night .wi{background:#4b5a9a}
